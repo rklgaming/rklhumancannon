@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stunt Cannon - the human cannon for FiveM - Guide</title>
+<meta name="description" content="Stunt Cannon for FiveM: climb into a Los Santos stunt cannon, aim, hit the power bar and fly. Air combos, stunt rolls, records billboards. Install, admin and settings guide with a practice range you can play in the browser.">
+<meta property="og:title" content="Stunt Cannon - the human cannon for FiveM">
+<meta property="og:description" content="Aim, hit the power bar and fly. 3 cannons, air combos, stunt rolls, records billboards. Interactive guide.">
+<meta property="og:image" content="img/card_showtime.webp">
+<meta name="theme-color" content="#0c0e12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 4h25l-3 24H2z' fill='%23e0312b'/%3E%3Cpath d='M16 8l2.3 5.1 5.5.5-4.2 3.6 1.3 5.4L16 19.8l-4.9 2.8 1.3-5.4-4.2-3.6 5.5-.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="star">&#9733;</span><b>Stunt Cannon</b><span class="ver" id="verTag"></span></a>
+    <nav class="nav" id="nav">
+      <a href="#cannons">Cannons</a>
+      <a href="#try">Try it</a>
+      <a href="#ride">Riding</a>
+      <a href="#combo">Air Combo</a>
+      <a href="#admin">Admin</a>
+      <a href="#install">Install</a>
+      <a href="#settings">Settings</a>
+      <a href="#help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================================================================ HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">The human cannon for FiveM</div>
+      <h1>Stunt <span>Cannon</span></h1>
+      <p class="lead">Climb into a Los Santos stunt cannon, aim it, stop the swinging power bar and fly. Pull flips and corkscrews in the air, land with a stunt roll, and get your name on the records billboard.</p>
+      <div class="chips">
+        <span class="chip"><b>3</b> cannons</span>
+        <span class="chip">Air Combo tricks</span>
+        <span class="chip">Stunt roll landing</span>
+        <span class="chip">Records billboards</span>
+        <span class="chip">Everyone sees the flight</span>
+        <span class="chip">ESX &middot; QBCore &middot; Qbox &middot; standalone</span>
+        <span class="chip">No SQL</span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="#try">&#9654; Try the practice range</a>
+        <a class="btn btn--ghost" href="#install">Install</a>
+        <a class="btn btn--ghost" href="#admin">Admin guide</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img class="a1" src="img/card_junker.webp" alt="">
+      <img class="a2" src="img/card_showtime.webp" alt="">
+      <img class="a3" src="img/card_howitzer.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ CANNONS -->
+<section class="sec" id="cannons">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">01</div><h2>The cannons</h2></div>
+      <p>Three cannons, from a gentle hop to a long-range launch. Admins place as many as they like, anywhere on the map. Ranges are for a full-power shot at 45&deg; on flat ground, the number the aim card shows.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="note"><b>PERFECT</b><span>Stop the power bar in the yellow zone at the top and the cannon launches 5&nbsp;% faster: about 10&nbsp;% farther.</span></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="panel panel--red pad" style="display:flex;gap:18px;align-items:center">
+        <img src="img/card_board.webp" alt="The records billboard" style="width:120px;flex:none">
+        <div>
+          <h3>The records billboard</h3>
+          <p class="muted small" style="margin:0">A stunt-records billboard on two steel posts with marquee bulbs and floodlights that light at night. Players walk up, press <kbd>E</kbd> and read the 10 farthest flights and the 10 best air combos of each cannon.</p>
+        </div>
+      </div>
+      <div class="panel panel--red pad">
+        <h3>What riders see</h3>
+        <p class="muted small" style="margin:0">Each cannon has its own launch: the Junker's jumper cables spark, the Showtime fires red and blue fireworks with confetti and puts a red flare on the rider, the Howitzer goes off with a big blast. The rider leaves a smoke trail in the cannon's colour, and other players see the whole flight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ PRACTICE RANGE -->
+<section class="sec" id="try">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">02</div><h2>Try it: the practice range</h2></div>
+      <p>The same rules as in the game: the power bar, the fuse, the flight arc, the Air Combo and the stunt roll, with the script's own numbers. Seen from the side, on flat ground. Click the range and play with the keyboard, or use the buttons under it.</p>
+    </div>
+
+    <div class="panel panel--hz" id="sim">
+      <div class="sim-bar">
+        <div class="seg" id="simKinds" role="group" aria-label="Cannon"></div>
+        <label class="ctl" title="The admin Power setting of this cannon (30-300 %)">Cannon power
+          <input type="range" id="simPow" min="30" max="300" step="5" value="100"><output id="simPowOut">100%</output></label>
+        <label class="switch"><input type="checkbox" id="simSlow"> Slow motion</label>
+        <label class="switch"><input type="checkbox" id="simWater"> Land in water</label>
+        <label class="switch"><input type="checkbox" id="simSound"> Sound</label>
+      </div>
+
+      <div class="stage" id="stage" tabindex="0" aria-label="Practice range. Keys: W and S aim, SPACE power bar and stunt roll, arrow keys Air Combo, BACKSPACE back to aiming, R to go again.">
+        <canvas id="cv"></canvas>
+        <div class="hud" id="hud">
+          <div class="hp hp--red" id="hAim">
+            <div class="row"><span class="badge" id="aBadge">SHOW</span><span class="ttl" id="aName">Showtime Stunt Cannon</span></div>
+            <div class="nums">
+              <div><div class="lbl">Angle</div><div class="big" id="aAng">30&deg;</div></div>
+              <div><div class="lbl">Full power</div><div class="big y" id="aFull">0<small>m</small></div></div>
+              <div><div class="lbl">Weakest</div><div class="big" id="aLow">0<small>m</small></div></div>
+            </div>
+            <div class="keys"><kbd>W</kbd><kbd>S</kbd> angle &nbsp;<kbd>SHIFT</kbd> faster &nbsp;<kbd>SPACE</kbd> power bar</div>
+          </div>
+
+          <div class="hp hp--red" id="hPower">
+            <div class="top"><span class="pl" id="pLbl">Power</span><span class="muted small">&#9650; yellow zone = perfect shot</span><span class="big pct" id="pPct">0<small>%</small></span></div>
+            <div class="pbar"><div class="fill" id="pFill"></div><div class="zone" id="pZone"></div><div class="tick" id="pTick"></div></div>
+            <div class="fuse hidden" id="pFuse"><span>FUSE</span><span class="fl"><i id="pSpark"></i></span></div>
+            <div class="hint" id="pHint"><kbd>SPACE</kbd> start the power bar</div>
+          </div>
+
+          <div class="hp hidden" id="hFlight">
+            <div class="big" id="fDist">0<small>m</small></div>
+            <div class="sub"><span><span class="lbl">Height</span> <b id="fH">0 m</b></span><span><span class="lbl">Speed</span> <b id="fS">0 km/h</b></span></div>
+            <div class="tagy hidden" id="fPerf">Perfect launch</div>
+          </div>
+
+          <div class="hp hidden" id="hCombo">
+            <div class="ct">Air Combo <span id="cX">x1</span><span class="pts" id="cPts">+0</span><span class="rowx hidden" id="cRow"></span></div>
+            <div class="keys5" id="cKeys"></div>
+            <div class="move" id="cMove">&nbsp;</div>
+          </div>
+
+          <div class="hidden" id="hCue"><div class="cuekey"><span class="cuering" id="cueRing"></span>SPACE</div><br><span class="cuetxt" id="cueTxt">Get ready</span></div>
+
+          <div class="hp hidden" id="hTips"><kbd>SPACE</kbd> just before you land = stunt roll &nbsp; <kbd class="sym">&uarr;</kbd><kbd class="sym">&darr;</kbd><kbd class="sym">&larr;</kbd><kbd class="sym">&rarr;</kbd> tricks</div>
+
+          <div class="hp hidden" id="hResult">
+            <div class="rhead">
+              <div class="rk" id="rKind">Surplus Howitzer</div>
+              <div class="big rd" id="rDist">0<small>m</small></div>
+              <div class="tags" id="rTags"></div>
+            </div>
+            <div class="rstats" id="rStats"></div>
+            <div class="again"><kbd>R</kbd> or <kbd>SPACE</kbd> go again</div>
+          </div>
+
+          <div id="hToast"></div>
+
+          <div id="hStart">
+            <div class="box hp hp--hz">
+              <div class="big">Click to play</div>
+              <div class="muted small" style="margin-top:6px"><kbd>W</kbd><kbd>S</kbd> aim &nbsp; <kbd>SPACE</kbd> power &nbsp; <kbd class="sym">&uarr;</kbd><kbd class="sym">&darr;</kbd><kbd class="sym">&larr;</kbd><kbd class="sym">&rarr;</kbd> tricks &nbsp; <kbd>SPACE</kbd> roll</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad-row">
+        <div class="touch" aria-label="On-screen keys">
+          <button type="button" data-k="w">W</button><button type="button" data-k="s">S</button>
+          <span class="sep"></span>
+          <button type="button" class="sp" data-k=" ">SPACE</button>
+          <button type="button" data-k="Backspace">&#9003;</button>
+          <span class="sep"></span>
+          <button type="button" class="sym" data-k="ArrowLeft">&larr;</button><button type="button" class="sym" data-k="ArrowUp">&uarr;</button><button type="button" class="sym" data-k="ArrowDown">&darr;</button><button type="button" class="sym" data-k="ArrowRight">&rarr;</button>
+          <span class="sep"></span>
+          <button type="button" data-k="r">R</button>
+        </div>
+        <div class="bests" id="bests"></div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px"><b>Tip</b><span>The tricks start when the cannonball opens and stop 1.3&nbsp;s before the ground, so a long, high flight leaves the most time for combos. A short Junker hop fits two or three tricks; a steep Howitzer shot fits whole rows.</span></div>
+
+    <div class="chart-wrap" style="margin-top:18px">
+      <div class="panel pad">
+        <h3>How far does it throw?</h3>
+        <p class="muted small">Full-power distance by barrel angle, at the cannon power set above. The dashed line is the angle in the practice range.</p>
+        <svg class="chart" id="chart" viewBox="0 0 640 300" role="img" aria-label="Distance by angle for the three cannons"></svg>
+      </div>
+      <div class="panel pad">
+        <h3>At <span id="rtAng">45</span>&deg;, <span id="rtPow">100</span>&nbsp;% power</h3>
+        <table class="t rtable" id="rtable"></table>
+        <p class="muted small" style="margin-top:10px">Distance grows with the square of the power: 150&nbsp;% throws about 2.25&times; as far, 300&nbsp;% about 9&times;. Keep the flight path clear of roofs and walls: the placing gizmo draws it for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ RIDING -->
+<section class="sec" id="ride">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">03</div><h2>Riding, step by step</h2></div>
+      <p>What the rider sees, from the climb-in to the result card. Click a step, then the numbers on the picture.</p>
+    </div>
+    <div class="steps" id="rideSteps"></div>
+    <div class="tour" id="rideTour"></div>
+
+    <div class="panel pad" style="margin-top:22px">
+      <h3>All the keys</h3>
+      <table class="t">
+        <thead><tr><th>Key</th><th>When</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>E</kbd> or the target eye</td><td>near a cannon</td><td>Climb in. One rider per cannon.</td></tr>
+          <tr><td><kbd>A</kbd><kbd>D</kbd> &nbsp;<kbd>W</kbd><kbd>S</kbd></td><td>aiming</td><td>Turn the cannon / raise and lower the barrel. Hold <kbd>SHIFT</kbd> to aim twice as fast.</td></tr>
+          <tr><td><kbd>C</kbd></td><td>aiming</td><td>Camera: behind, from the side, over the muzzle.</td></tr>
+          <tr><td><kbd>SPACE</kbd></td><td>aiming</td><td>Start the power bar.</td></tr>
+          <tr><td><kbd>SPACE</kbd></td><td>power bar</td><td>Stop it (yellow zone = PERFECT). The fuse burns, then BOOM. The bar stops by itself after 6&nbsp;s.</td></tr>
+          <tr><td><kbd>BACKSPACE</kbd></td><td>power bar</td><td>Back to aiming.</td></tr>
+          <tr><td><kbd>F</kbd></td><td>aiming</td><td>Climb out.</td></tr>
+          <tr><td><kbd>A</kbd><kbd>D</kbd></td><td>flying</td><td>Steer a little sideways.</td></tr>
+          <tr><td><kbd class="sym">&uarr;</kbd><kbd class="sym">&darr;</kbd><kbd class="sym">&larr;</kbd><kbd class="sym">&rarr;</kbd></td><td>flying</td><td>The Air Combo (next section).</td></tr>
+          <tr><td><kbd>SPACE</kbd></td><td>just before landing</td><td>Stunt roll: land on your feet instead of tumbling. Press within <b id="kRoll">0.8</b>&nbsp;s of touching down. A press that is too early locks SPACE for 1&nbsp;s.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ AIR COMBO -->
+<section class="sec" id="combo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">04</div><h2>The Air Combo</h2></div>
+      <p>Once the cannonball opens, a row of 4 arrow keys shows under the distance card. Press them in order. Every key plays a trick.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel pad">
+        <div class="trick-grid">
+          <div class="trick"><div class="k">&uarr;</div><b>Front Flip</b><span>0.6 s</span></div>
+          <div class="trick"><div class="k">&darr;</div><b>Back Flip</b><span>0.6 s</span></div>
+          <div class="trick"><div class="k">&larr;</div><b>Corkscrew</b><span>roll left, 0.6 s</span></div>
+          <div class="trick"><div class="k">&rarr;</div><b>Corkscrew</b><span>roll right, 0.6 s</span></div>
+        </div>
+        <ul>
+          <li>A yellow ring runs out on the key to press. You have <b id="kStep">1.2</b>&nbsp;s for each key, counted from the end of the tricks already waiting. Keys pressed during a trick wait their turn.</li>
+          <li>All 4 right = a <b>finisher</b>, taking turns: <b>Star Spread</b> (spread eagle), <b>Air Guitar</b>, <b>Fastball</b> (a wind-up and a throw). Then a new row comes, and it counts double, then triple...</li>
+          <li>A wrong key or a late one breaks the combo. The points so far stay; a fresh row starts 0.8&nbsp;s later, counting from x1 again.</li>
+          <li>1.3&nbsp;s before the ground the row locks, the rider braces and SPACE is free for the stunt roll.</li>
+        </ul>
+        <div class="note"><b>Fair play</b><span>The server works the points out again from the list of tricks. A made-up list (unknown tricks, a finisher without a full row, more trick time than air time) scores 0.</span></div>
+      </div>
+      <div class="panel pad" id="calc">
+        <h3>Points calculator</h3>
+        <p class="muted small">Keys of a row: 150, 250, 400, 600; the finisher 500. Everything times the row number. The landing multiplies the total.</p>
+        <div class="form">
+          <div class="f"><label class="h" for="cRows">Clean rows (with their finisher)</label><input type="range" id="cRows" min="0" max="6" value="2" style="width:100%"></div>
+          <div class="f"><label class="h" for="cExtra">Then keys of the next row</label><input type="range" id="cExtra" min="0" max="4" value="1" style="width:100%"></div>
+          <div class="f"><label class="h" for="cLand">Landing</label>
+            <select id="cLand"><option value="stunt">Stunt roll</option><option value="water">Water</option><option value="ground">Ground (tumble)</option><option value="wall">Wall</option></select></div>
+        </div>
+        <div style="margin-top:14px" class="lbl">Points on the result card</div>
+        <div class="calc-out" id="cOut">0</div>
+        <div class="calc-break" id="cBreak"></div>
+        <div class="note" style="margin-bottom:0"><b>Boards</b><span>The best score per cannon goes on the Air Combo board: honest flights only, and only from a cannon at 100&nbsp;% power.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ ADMIN -->
+<section class="sec" id="admin">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">05</div><h2>Admin guide</h2></div>
+      <p>Everything is placed in game with the mouse: no coordinates, no config edits. Cannons, records and billboards are saved on the server.</p>
+    </div>
+
+    <div class="panel pad" style="margin-bottom:22px">
+      <h3>Commands</h3>
+      <table class="t">
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code class="cmd" data-copy="/cannonadmin">/cannonadmin</code></td><td>The cannon panel: <b>Cannons</b> (rename, change kind, Power 30-300&nbsp;%, close / open, Go to, Move, Remove), <b>Place new</b>, <b>Records</b> (clear one cannon or all), <b>Boards</b>.</td></tr>
+          <tr><td><code class="cmd" data-copy="/cannonplace howitzer">/cannonplace [junker|showtime|howitzer]</code></td><td>Opens the placing gizmo straight away.</td></tr>
+          <tr><td><code class="cmd" data-copy="/cannonremove">/cannonremove [id]</code></td><td>Removes a cannon. With no id: the nearest one within 15&nbsp;m.</td></tr>
+          <tr><td><code class="cmd" data-copy="/cannonlist">/cannonlist</code></td><td>Prints every cannon.</td></tr>
+          <tr><td><code class="cmd" data-copy="/cannonboard">/cannonboard</code></td><td>Opens the gizmo to place a records billboard.</td></tr>
+          <tr><td><code class="cmd" data-copy="/cannonadmincheck">/cannonadmincheck</code></td><td>Anyone: shows why you are or are not an admin. In the server console: <code>cannonadmincheck &lt;server id&gt;</code>.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted small" style="margin:10px 0 0">Click a command to copy it. The command names can be changed in <code>Config.Commands</code>.</p>
+    </div>
+
+    <div class="steps" id="adminSteps"></div>
+    <div class="tour" id="adminTour"></div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="panel pad">
+        <h3>The placing gizmo</h3>
+        <ul>
+          <li>Click the ground to put the cannon there, or drag the arrows (blue raises it).</li>
+          <li><b>Turn</b> with the ring, or <kbd>Q</kbd> / <kbd>E</kbd> for 15&deg;.</li>
+          <li><kbd>G</kbd> drops it onto the ground.</li>
+          <li><kbd>ENTER</kbd> places it; <kbd>ESC</kbd> cancels.</li>
+          <li>A cannon can be placed up to 80&nbsp;m from you.</li>
+        </ul>
+        <p class="muted small">While placing you see a copy of the cannon, the climb-in ring, a yellow line where it shoots, red lines for how far a rider can turn it, and the full-power flight arcs with a marker where the straight shot lands. Keep those arcs clear of roofs and walls.</p>
+      </div>
+      <div class="panel pad">
+        <h3>Power per cannon</h3>
+        <p>Each cannon has its own <b>Power</b> slider in <code>/cannonadmin</code>, from 30&nbsp;% to 300&nbsp;%. 100&nbsp;% is the cannon's normal speed. The row shows the full-power range it gives.</p>
+        <ul>
+          <li>Short space between buildings? Turn a Junker down to 60&nbsp;%.</li>
+          <li>A beach or an airfield? A Howitzer at 300&nbsp;% throws about 2.5&nbsp;km and a shot lasts over 20&nbsp;s.</li>
+          <li>Only shots from a cannon at 100&nbsp;% go on the records boards, so records stay fair. The result card says so otherwise.</li>
+        </ul>
+        <a class="btn btn--ghost btn--sm" href="#try">Try powers in the practice range</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ INSTALL -->
+<section class="sec" id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">06</div><h2>Install</h2></div>
+      <p>Two resources: the models and the script. No SQL, no hard dependencies. Tick the steps as you go (the page remembers them).</p>
+    </div>
+    <div class="grid2">
+      <div>
+        <ol class="check" id="checklist">
+          <li data-id="copy"><span class="tick"><label><input type="checkbox"> done</label></span>
+            <h4>Copy both folders into your resources</h4>
+            <div class="code"><pre>resources/[rkl]/rklstuntcannon_models
+resources/[rkl]/rklstuntcannon</pre></div>
+            <p class="muted small"><code>rklstuntcannon_models</code> holds the models, textures and flight clips; <code>rklstuntcannon</code> is the script. Any folder works, as long as both are started.</p></li>
+          <li data-id="cfg"><span class="tick"><label><input type="checkbox"> done</label></span>
+            <h4>Start them in server.cfg, models first</h4>
+            <div class="code"><pre>ensure rklstuntcannon_models
+ensure rklstuntcannon</pre></div>
+            <p class="muted small">If you already have <code>ensure [rkl]</code>, that starts both.</p></li>
+          <li data-id="start"><span class="tick"><label><input type="checkbox"> done</label></span>
+            <h4>Start (or restart) the whole server</h4>
+            <p class="muted small">New models need a full server start the first time. After that, the script alone can be restarted while the server runs: <code>ensure rklstuntcannon</code>.</p></li>
+          <li data-id="place"><span class="tick"><label><input type="checkbox"> done</label></span>
+            <h4>Place your first cannon</h4>
+            <p class="muted small">In game: <code>/cannonadmin</code> &rarr; <b>Place new</b> &rarr; pick a cannon &rarr; click the ground &rarr; <kbd>ENTER</kbd>. Walk up, press <kbd>E</kbd> and fly.</p></li>
+          <li data-id="board"><span class="tick"><label><input type="checkbox"> done</label></span>
+            <h4>Put up a records billboard</h4>
+            <p class="muted small"><code>/cannonboard</code>, or <code>/cannonadmin</code> &rarr; <b>Boards</b> &rarr; <b>Place a board</b>. Choose which cannon's lists it opens on.</p></li>
+          <li data-id="fee"><span class="tick"><label><input type="checkbox"> done</label></span>
+            <h4>Optional: a fee per shot</h4>
+            <p class="muted small">Free by default. Set <code>Config.Fee.Amount</code> (cash or bank) in <a href="#settings">Settings</a>.</p></li>
+        </ol>
+      </div>
+      <div>
+        <div class="panel pad" style="margin-bottom:18px">
+          <h3>Works with</h3>
+          <table class="t">
+            <tr><td><b>Frameworks</b></td><td>ESX Legacy, QBCore and Qbox are found by themselves (<code>Config.Framework = 'auto'</code>). It also runs with no framework at all. The server console says which one it found.</td></tr>
+            <tr><td><b>ox_target</b></td><td>Optional. When it runs, riders can climb in with the target eye as well as <kbd>E</kbd>.</td></tr>
+            <tr><td><b>OneSync</b></td><td>txAdmin's default. Riders are seen by players up to 600&nbsp;m away.</td></tr>
+            <tr><td><b>Data</b></td><td>Saved in <code>data/cannons.json</code>, <code>records.json</code> and <code>boards.json</code>. Keep the <code>data</code> folder when you update.</td></tr>
+          </table>
+        </div>
+        <div class="panel pad">
+          <h3>Who is an admin?</h3>
+          <p class="muted small">Found by themselves, nothing to add to server.cfg:</p>
+          <ul class="small">
+            <li><b>ESX:</b> the groups <code>admin</code>, <code>superadmin</code>, <code>god</code>, <code>owner</code> (and ESX's own <code>isAdmin()</code>).</li>
+            <li><b>QBCore / Qbox:</b> the permissions <code>god</code> and <code>admin</code> (what <code>/addpermission</code> gives).</li>
+            <li><b>txAdmin admins</b> and anyone allowed every command (<code>add_ace group.admin command allow</code>).</li>
+            <li>Admins of the other RKL scripts (their <code>.admin</code> ACE).</li>
+            <li>Extra admins by ACE: <code>add_ace group.mod rklstuntcannon.admin allow</code></li>
+            <li>The server console.</li>
+          </ul>
+          <a class="btn btn--ghost btn--sm" href="#admincheck">"Admins only" but I am an admin?</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel--hz pad" id="admincheck" style="margin-top:22px">
+      <h3>Admin check: why am I (not) an admin?</h3>
+      <p class="muted small">Pick what is true for the player. This runs the same rules, in the same order, as <code>/cannonadmincheck</code> and prints a report like the one in game.</p>
+      <div class="grid2">
+        <div class="form">
+          <div class="f"><label class="h" for="acFw">Framework on the server</label>
+            <select id="acFw"><option value="esx">ESX Legacy</option><option value="qb">QBCore</option><option value="qbx">Qbox</option><option value="none">No framework</option></select></div>
+          <div class="f" id="acEsxF"><label class="h" for="acGroup">ESX group of the player</label>
+            <select id="acGroup"><option>user</option><option>mod</option><option>admin</option><option>superadmin</option><option>god</option><option>owner</option></select></div>
+          <div class="f hidden" id="acQbF"><label class="h" for="acPerm">QBCore / Qbox permission (/addpermission)</label>
+            <select id="acPerm"><option value="none">none (a normal player)</option><option>mod</option><option>admin</option><option>god</option></select></div>
+          <label class="cb"><input type="checkbox" id="acAce"> <span><code>add_ace</code> gives them <code>rklstuntcannon.admin</code></span></label>
+          <label class="cb"><input type="checkbox" id="acShared"> <span>They are an admin of another RKL script (e.g. <code>rklpropplacer.admin</code>)</span></label>
+          <label class="cb"><input type="checkbox" id="acCmd"> <span>They may use every command (txAdmin admin, or <code>command allow</code>)</span></label>
+          <div class="f" style="margin-top:6px"><label class="h">The script's settings</label></div>
+          <label class="cb"><input type="checkbox" id="acAllCmd" checked> <span><code>Config.Admin.AllCommands = true</code></span></label>
+          <label class="cb"><input type="checkbox" id="acMod"> <span><code>mod = true</code> in <code>Config.Admin.QBCore</code></span></label>
+        </div>
+        <div>
+          <div class="report" id="acReport"></div>
+          <div class="verdict" id="acVerdict"></div>
+          <div class="note hidden" id="acFix" style="margin-bottom:0"><b>Fix</b><span id="acFixTxt"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ SETTINGS -->
+<section class="sec" id="settings">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">07</div><h2>Settings builder</h2></div>
+      <p>Change a setting here and copy the lines into <code>config.lua</code>. The practice range above uses these settings too, so you can feel a change before you make it. Restart the script after editing: <code>ensure rklstuntcannon</code>.</p>
+    </div>
+    <div class="cfg">
+      <div class="cfg-groups" id="cfgGroups"></div>
+      <div class="cfg-out panel panel--hz pad">
+        <h3>Your changes</h3>
+        <p class="muted small">Paste these lines at the very <b>end</b> of <code>rklstuntcannon/config.lua</code>. Each line overrides the value above it in the file.</p>
+        <div class="code"><pre id="cfgOut">-- nothing changed yet</pre><button class="copy" type="button" data-target="cfgOut">Copy</button></div>
+        <button class="btn btn--ghost btn--sm" type="button" id="cfgReset">Reset all</button>
+        <div class="note"><b>Cannons</b><span>Each cannon's speeds, angles, fuse and bar speed live in <code>Config.Kinds</code>. Leave <code>deck</code>, <code>trunnion</code>, <code>muzzle</code>, <code>breech</code> and <code>bore</code> alone: those numbers come from the models.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ HELP -->
+<section class="sec" id="help">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="num">08</div><h2>Help</h2></div>
+      <p>The usual questions, and how the script works under the hood.</p>
+    </div>
+    <div class="grid2">
+      <div class="faq">
+        <details><summary>"Admins only", but I am an admin</summary><div class="a">The refused command already lists the reasons in your chat (and once in the server console). Type <code>/cannonadmincheck</code> to see every rule with yes / no, or try the <a href="#admincheck">admin check</a> on this page. The quickest fix is one line in server.cfg: <code>add_ace group.admin rklstuntcannon.admin allow</code> (and make sure you are in that group).</div></details>
+        <details><summary>No E prompt next to the cannon</summary><div class="a">Walk closer: E works within 4.2&nbsp;m (Junker), 4.5&nbsp;m (Showtime) or 5.4&nbsp;m (Howitzer). The default <code>Config.Interact.Mode = 'both'</code> shows the E prompt and the ox_target eye. Someone else may be in it: one rider per cannon. A closed cannon (admin panel) cannot be used.</div></details>
+        <details><summary>The cannon is invisible or missing</summary><div class="a">Start <code>rklstuntcannon_models</code> before <code>rklstuntcannon</code>, and do a full server start after adding the models the first time. Cannons show for players within 160&nbsp;m (<code>Config.StreamDistance</code>).</div></details>
+        <details><summary>The rider flies in a skydive pose and there are no tricks</summary><div class="a">The flight clips (<code>rklsc_flight.ycd</code> in the models resource) did not load. Make sure the models resource is started and up to date, then restart the server. Without the clips the script falls back to the game's skydive pose and turns the Air Combo off.</div></details>
+        <details><summary>My flight did not go on the records board</summary><div class="a">Only honest landings count: the server checks that the distance and air time fit what that cannon can throw. With <code>Config.Records.OnlyStandardPower = true</code> (default), only shots from a cannon at 100&nbsp;% power count; the result card then says "Power 150%: not on the board".</div></details>
+        <details><summary>Riders crash into a roof or a wall</summary><div class="a">Move or turn the cannon with <code>/cannonadmin</code> &rarr; Move. The gizmo draws the full-power arcs; keep them clear. You can also lower that cannon's Power. A wall stops the rider safely: no stunt roll, and the trick points are halved.</div></details>
+        <details><summary>Does anyone get hurt?</summary><div class="a">No. <code>Config.Landing.Safe = true</code> (default) keeps riders safe for the whole flight and 3&nbsp;s after. Set it to <code>false</code> to use <code>HurtSpeed</code> and <code>DamagePerMs</code>.</div></details>
+        <details><summary>The fee is not taken</summary><div class="a">The fee needs a framework (ESX, QBCore or Qbox) and <code>Config.Fee.Amount</code> above 0. It is paid when the cannon fires, from cash (<code>money</code>) or <code>bank</code>. Climbing in and out again is free.</div></details>
+        <details><summary>Another script already uses /cannonadmin</summary><div class="a">Rename the commands in <code>Config.Commands</code> (for example <code>Admin = 'stuntadmin'</code>).</div></details>
+        <details><summary>Updating to a new version</summary><div class="a">Replace both folders but keep your <code>data</code> folder (your placed cannons, records and billboards). If the models changed, restart the whole server.</div></details>
+      </div>
+      <div>
+        <div class="panel pad" style="margin-bottom:18px">
+          <h3>How it works</h3>
+          <ul class="small">
+            <li><b>Server:</b> holds the cannons, one rider per cannon and a rate limit. It checks every shot (aim within the cannon's limits, power, fee, cooldown) and every landing (distance and air time must fit the arc). Records count only for honest landings.</li>
+            <li><b>Cannons:</b> every player's game builds each cannon from 3 local props: base, turret and barrel. The turret turns and the barrel tilts with the rider's aim, sent 8 times a second.</li>
+            <li><b>The flight:</b> the rider's game flies the exact arc (the aim preview uses the same numbers). The rider hangs on a hidden networked carrier so everyone sees the flight.</li>
+            <li><b>Poses:</b> own animations: a spinning cannonball out of the barrel, flying with fists forward, a head-first dive on a steep drop, and a brace just before the ground; plus the 7 trick clips.</li>
+            <li><b>Billboards:</b> built as local props near each player. E asks the server for the lists, which sends names and numbers only.</li>
+          </ul>
+        </div>
+        <div class="panel pad">
+          <h3>Changelog</h3>
+          <p class="small"><b>1.0.0</b> &middot; 2026-12-04<br><span class="muted">First release: 3 stunt cannons (Junker, Showtime, Howitzer) and the records billboard, all own models; the power bar, flights everyone sees, the Air Combo with the Star Spread, Air Guitar and Fastball finishers, the stunt roll, admin placing with the gizmo, Power per cannon up to 300&nbsp;%, the records billboards; ESX, QBCore and Qbox with admins found by themselves.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Stunt Cannon is made by <b>RKL Gaming</b>. This repository holds the guide only.</span>
+    <span>Pictures: the script's own screens and models. Font: Montserrat (SIL OFL 1.1).</span>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>
