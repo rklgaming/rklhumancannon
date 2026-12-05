@@ -195,7 +195,7 @@ input[type="range"] { accent-color: var(--red); width: 130px; }
 .switch { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; font-size: 0.78rem; font-weight: 700; color: var(--tx-2); user-select: none; }
 .switch input { accent-color: var(--yel); width: 16px; height: 16px; }
 
-.stage { position: relative; aspect-ratio: 16 / 7.6; min-height: 360px; max-height: 600px; overflow: hidden; outline: none; user-select: none; background: #6e8fb0; }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 7.6; min-height: 360px; max-height: 600px; overflow: hidden; outline: none; user-select: none; background: #6e8fb0; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage:focus-visible { outline: 3px solid var(--yel); outline-offset: -3px; }
 .hud { position: absolute; inset: 0; pointer-events: none; font-size: clamp(11px, 1.15vw, 14px); }
