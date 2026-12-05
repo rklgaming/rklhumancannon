@@ -189,6 +189,9 @@ The guide's **settings builder** lists every setting below with its default and 
 Each cannon's speeds, angles, fuse and bar speed live in `Config.Kinds`. Leave `deck`, `trunnion`, `muzzle`, `breech`
 and `bore` alone: those numbers come from the models.
 
+**Open files:** the script is protected by Cfx asset escrow, but `config.lua` (every setting) and `server/bridge.lua`
+(the framework glue: ESX / QBCore / Qbox, the admin check, the money for the fee) stay open and editable.
+
 ## Requirements
 
 - A FiveM server (OneSync)
@@ -207,6 +210,8 @@ and `bore` alone: those numbers come from the models.
 More answers in the guide's [Help](https://rklgaming.github.io/rklhumancannon/#help).
 
 ## Changelog
+
+**1.0.1** (2026-12-05): `config.lua` and `server/bridge.lua` stay open (editable) in the escrowed copy. No change in game.
 
 **1.0.0** (2026-12-04): first release: 3 stunt cannons (Junker, Showtime, Howitzer) and the records billboard, all own
 models; the power bar, flights everyone sees, the Air Combo with the Star Spread, Air Guitar and Fastball finishers, the

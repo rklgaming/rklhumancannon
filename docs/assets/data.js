@@ -1,6 +1,6 @@
 /* made by tools/gen_data.py from the script's config.lua - do not edit by hand */
 window.SC = {
- "version": "1.0.0",
+ "version": "1.0.1",
  "resource": "rklstuntcannon",
  "models": "rklstuntcannon_models",
  "kinds": [
@@ -80,41 +80,41 @@ window.SC = {
  "config": {
   "Framework": "auto",
   "Admin": {
+   "Groups": {
+    "admin": true,
+    "owner": true,
+    "superadmin": true,
+    "god": true
+   },
    "QBCore": {
     "admin": true,
     "god": true
    },
-   "AllCommands": true,
    "SharedAces": [
     "rklpropplacer.admin",
     "rklpolaroid.admin",
     "rklspawnmonster.admin",
     "rkltattoo.admin"
    ],
-   "Groups": {
-    "owner": true,
-    "god": true,
-    "admin": true,
-    "superadmin": true
-   },
+   "AllCommands": true,
    "Ace": "rklstuntcannon.admin"
   },
   "Commands": {
+   "Admin": "cannonadmin",
+   "Place": "cannonplace",
    "Board": "cannonboard",
    "Check": "cannonadmincheck",
-   "List": "cannonlist",
    "Remove": "cannonremove",
-   "Admin": "cannonadmin",
-   "Place": "cannonplace"
+   "List": "cannonlist"
   },
   "Boards": {
    "Model": "rklsc_board",
-   "Enabled": true,
-   "Max": 40,
-   "UseRadius": 2.6,
    "Name3D": 12.0,
+   "Enabled": true,
+   "Label": "Cannon Records",
+   "UseRadius": 2.6,
    "Show": 10,
-   "Label": "Cannon Records"
+   "Max": 40
   },
   "Interact": {
    "Mode": "both",
@@ -122,32 +122,32 @@ window.SC = {
   },
   "StreamDistance": 160.0,
   "Fee": {
+   "Label": "$",
    "Amount": 0,
-   "Account": "money",
-   "Label": "$"
+   "Account": "money"
   },
   "Cooldown": {
    "Cannon": 4000,
    "Player": 0
   },
   "KeyNames": {
+   "Roll": "SPACE",
    "Fast": "SHIFT",
+   "Combo": "ARROWS",
+   "Up": "W",
+   "Right": "D",
    "Down": "S",
    "Left": "A",
    "Power": "SPACE",
-   "Right": "D",
-   "Up": "W",
-   "Roll": "SPACE",
-   "Camera": "C",
    "Leave": "F",
-   "Cancel": "BACKSPACE",
-   "Combo": "ARROWS"
+   "Camera": "C",
+   "Cancel": "BACKSPACE"
   },
   "Power": {
-   "AdminMax": 3.0,
+   "PerfectBonus": 1.05,
    "Perfect": 0.93,
    "AutoStop": 6.0,
-   "PerfectBonus": 1.05,
+   "AdminMax": 3.0,
    "MinPower": 0.08,
    "AdminMin": 0.3
   },
@@ -156,105 +156,105 @@ window.SC = {
   "MaxFlight": 15.0,
   "AirSteer": 2.5,
   "FlightPoses": {
-   "Enabled": true,
-   "Dict": "rklsc_flight",
-   "BallMax": 1.6,
-   "Blend": 6.0,
-   "BallMin": 0.5,
    "BraceTime": 0.5,
    "FallPitch": -32.0,
    "Clips": {
     "flip_f": "flipf",
-    "pitch": "pitch",
     "ball": "ball",
-    "guitar": "guitar",
-    "flip_b": "flipb",
     "star": "star",
-    "fall": "fall",
+    "pitch": "pitch",
+    "screw_l": "screwl",
+    "guitar": "guitar",
     "fly": "fly",
     "screw_r": "screwr",
-    "brace": "brace",
-    "screw_l": "screwl"
+    "flip_b": "flipb",
+    "fall": "fall",
+    "brace": "brace"
    },
+   "Blend": 6.0,
+   "Enabled": true,
+   "BallMax": 1.6,
+   "Dict": "rklsc_flight",
+   "BallMin": 0.5,
    "OpenSpeed": 6.0
   },
   "AirCombo": {
-   "Enabled": true,
+   "BlendIn": 8.0,
+   "Names": {
+    "flip_f": "Front Flip",
+    "screw_l": "Corkscrew",
+    "screw_r": "Corkscrew",
+    "guitar": "Air Guitar",
+    "star": "Star Spread",
+    "flip_b": "Back Flip",
+    "pitch": "Fastball"
+   },
    "Retry": 0.8,
+   "Lock": 1.3,
+   "Moves": {
+    "up": "flip_f",
+    "right": "screw_r",
+    "down": "flip_b",
+    "left": "screw_l"
+   },
    "Seconds": {
     "flip_f": 0.6,
-    "flip_b": 0.6,
-    "star": 0.8,
     "screw_l": 0.6,
-    "pitch": 0.8,
+    "screw_r": 0.6,
     "guitar": 0.8,
-    "screw_r": 0.6
+    "star": 0.8,
+    "flip_b": 0.6,
+    "pitch": 0.8
+   },
+   "Land": {
+    "ground": 0.5,
+    "wall": 0.5,
+    "water": 1.0,
+    "stunt": 2.0
    },
    "Finishers": [
     "star",
     "guitar",
     "pitch"
    ],
-   "Land": {
-    "stunt": 2.0,
-    "ground": 0.5,
-    "wall": 0.5,
-    "water": 1.0
-   },
-   "RowBonus": 500,
-   "Moves": {
-    "right": "screw_r",
-    "left": "screw_l",
-    "up": "flip_f",
-    "down": "flip_b"
-   },
+   "Enabled": true,
+   "RowSize": 4,
    "Points": [
     150,
     250,
     400,
     600
    ],
-   "RowSize": 4,
-   "StepWindow": 1.2,
-   "Lock": 1.3,
-   "Names": {
-    "flip_f": "Front Flip",
-    "flip_b": "Back Flip",
-    "star": "Star Spread",
-    "screw_l": "Corkscrew",
-    "pitch": "Fastball",
-    "guitar": "Air Guitar",
-    "screw_r": "Corkscrew"
-   },
-   "BlendIn": 8.0
+   "RowBonus": 500,
+   "StepWindow": 1.2
   },
   "Landing": {
    "RollWindow": 0.8,
-   "RollLockout": 1.0,
    "RagdollMs": 2400,
-   "Safe": true,
-   "Cue": {
-    "Lead": 1.6,
-    "Enabled": true,
-    "Sound": true
-   },
    "InvincibleMs": 3000,
-   "HurtSpeed": 18.0,
-   "DamagePerMs": 6
+   "Safe": true,
+   "DamagePerMs": 6,
+   "RollLockout": 1.0,
+   "Cue": {
+    "Sound": true,
+    "Lead": 1.6,
+    "Enabled": true
+   },
+   "HurtSpeed": 18.0
   },
   "Carrier": {
    "Cull": 600.0,
+   "Wait": 1500,
    "Models": [
     "bmx",
     "veto"
    ],
-   "Enabled": true,
-   "Wait": 1500
+   "Enabled": true
   },
   "Records": {
    "OnlyStandardPower": true,
-   "Enabled": true,
-   "Keep": 10
+   "Keep": 10,
+   "Enabled": true
   },
   "GizmoMaxDist": 80.0
  }
